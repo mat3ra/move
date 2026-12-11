@@ -20,6 +20,7 @@ import Typography from "@mui/material/Typography";
 import React, { useCallback, useMemo, useState } from "react";
 
 import { filterByCategoryAndParams } from "../utils/filter";
+import { setCalculatedHash } from "../utils/hash";
 import FilterForm from "./EntityFilterForm";
 import Method from "./Method";
 import EntitySelect from "./PathEntitySelect";
@@ -60,13 +61,14 @@ function Model({ model, models, onUpdate, editable = true, application, id }: Pr
             ...simpleModel,
             application,
         });
-        onUpdate(modelInstance);
+        setCalculatedHash(modelInstance.Method);
+        onUpdate(setCalculatedHash(modelInstance));
     };
 
     const onMethodUpdate = (method: ModeMethod) => {
         const modelInstance = model ?? ModelFactory.createFromApplication({ application });
         modelInstance.setMethod(method);
-        onUpdate(modelInstance);
+        onUpdate(setCalculatedHash(modelInstance));
     };
 
     const filteredMethodList = filterMethodsByModel({

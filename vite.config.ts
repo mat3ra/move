@@ -26,7 +26,7 @@ export default defineConfig({
         port: 3005,
     },
     resolve: {
-        dedupe: ["@mat3ra/esse", "@mui/material", "@mui/styles", "@emotion/react", "@emotion/styled"],
+        dedupe: ["@mat3ra/esse", "@mui/material", "@emotion/react", "@emotion/styled"],
         alias: [
             // Resolve node-polyfills shims from local node_modules absolute path
             {

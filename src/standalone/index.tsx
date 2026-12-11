@@ -16,10 +16,11 @@ import Select from "@mui/material/Select";
 import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
-import React, { useCallback, useMemo, useState } from "react";
-import ReactDOM from "react-dom";
+import React, { StrictMode, useCallback, useMemo, useState } from "react";
+import { createRoot } from "react-dom/client";
 
 import { Model, Method, PseudoPanel, PseudopotentialList } from "../exports";
+import { setCalculatedHash } from "../utils/hash";
 import type { PseudoData } from "../components/pseudopotential/PseudoList";
 import type { PseudoItem } from "../components/pseudopotential/PseudoAutocomplete";
 import ThemeProvider from "@mat3ra/cove/dist/theme/provider/ThemeProvider";
@@ -58,6 +59,13 @@ function buildPseudoData(elements: string[], appName = "espresso"): PseudoData[]
     });
 }
 
+/** A model with the hashes of it and its method set, as Model's own updates have */
+function createModel(config: Parameters<typeof ModelFactory.create>[0]) {
+    const model = ModelFactory.create(config);
+    setCalculatedHash(model.Method);
+    return setCalculatedHash(model);
+}
+
 // --- App ---
 
 function App() {
@@ -82,9 +90,7 @@ function App() {
         const apps = (registry as any).getAll?.() ?? [];
         return apps[0] ?? { name: "espresso", version: "7.2", build: "Default" };
     }, []);
-    const [model, setModel] = useState(() =>
-        ModelFactory.create({ type: "dft", subtype: "lda" })
-    );
+    const [model, setModel] = useState(() => createModel({ type: "dft", subtype: "lda" }));
 
     // Method state
     const methodStandata = useMemo(() => new MethodStandata(), []);
@@ -110,7 +116,7 @@ function App() {
         try {
             const parsed = JSON.parse(jsonInput);
             if (parsed.pseudos) setPseudoData(parsed.pseudos);
-            if (parsed.model) setModel(ModelFactory.create(parsed.model));
+            if (parsed.model) setModel(createModel(parsed.model));
             if (parsed.method) setMethod(MethodFactory.create(parsed.method));
             setJsonError("");
         } catch (e: any) {
@@ -200,7 +206,7 @@ function App() {
 
                         {/* Method */}
                         <Method
-                            method={method as any}
+                            method={method.toJSON()}
                             methods={allMethods}
                             onUpdate={setMethod}
                             editable
@@ -233,4 +239,12 @@ function App() {
     );
 }
 
-ReactDOM.render(<App />, document.getElementById("root"));
+const container = document.getElementById("root");
+if (!container) {
+    throw new Error("Root element not found");
+}
+createRoot(container).render(
+    <StrictMode>
+        <App />
+    </StrictMode>,
+);
