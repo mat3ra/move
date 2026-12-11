@@ -13,7 +13,6 @@ import Typography from "@mui/material/Typography";
 import React, { useCallback, useMemo, useState } from "react";
 
 import { filterByCategoryAndParams } from "../utils/filter";
-import { setCalculatedHash } from "../utils/hash";
 import FilterForm from "./EntityFilterForm";
 import EntitySelect from "./PathEntitySelect";
 
@@ -37,7 +36,8 @@ function Method({ method, methods, onUpdate, editable = false, id }: Props) {
 
     const handleChange = (method_?: CategorizedMethod) => {
         const simpleMethod = MethodConversionHandler.convertToSimple(method_);
-        onUpdate(setCalculatedHash(MethodFactory.create(simpleMethod)));
+        const methodInstance = MethodFactory.create(simpleMethod);
+        onUpdate(methodInstance);
     };
 
     const onFilterChange = (arr: Array<Categories & MethodParameters>) => {
