@@ -42,7 +42,7 @@ console.log("MOVE standalone: mounting React app, schemas registered:", esseSche
 // TODO: use pseudo json from standata via metaProperty instead of local json file
 function getPseudosForElement(element: string, appName = "espresso"): any[] {
     return (pseudoDataset as any[]).filter(
-        (p) => p.element === element && p.apps && p.apps.includes(appName)
+        (p) => p.element === element && p.apps && p.apps.includes(appName),
     );
 }
 
@@ -82,20 +82,20 @@ function App() {
         const apps = (registry as any).getAll?.() ?? [];
         return apps[0] ?? { name: "espresso", version: "7.2", build: "Default" };
     }, []);
-    const [model, setModel] = useState(() =>
-        ModelFactory.create({ type: "dft", subtype: "lda" })
-    );
+    const [model, setModel] = useState(() => ModelFactory.create({ type: "dft", subtype: "lda" }));
 
     // Method state
     const methodStandata = useMemo(() => new MethodStandata(), []);
     const allMethods = useMemo(() => (methodStandata as any).getAll?.() ?? [], [methodStandata]);
     const [method, setMethod] = useState(() =>
-        MethodFactory.create({ type: "pseudopotential", subtype: "plane-wave" })
+        MethodFactory.create({ type: "pseudopotential", subtype: "plane-wave" }),
     );
 
     // Pseudopotential state
     const [appName, setAppName] = useState("espresso");
-    const [pseudoData, setPseudoData] = useState<PseudoData[]>(() => buildPseudoData(["Si"], "espresso"));
+    const [pseudoData, setPseudoData] = useState<PseudoData[]>(() =>
+        buildPseudoData(["Si"], "espresso"),
+    );
 
     // Sync state when elements or appName change
     React.useEffect(() => {
@@ -124,11 +124,22 @@ function App() {
                 {/* Top bar */}
                 <Stack
                     direction="row"
-                    alignItems="center"
-                    justifyContent="space-between"
-                    sx={{ px: 3, py: 1.5, borderBottom: 1, borderColor: "divider" }}
-                    spacing={2}>
-                    <Typography variant="subtitle1" fontWeight={700}>
+                    spacing={2}
+                    sx={{
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        px: 3,
+                        py: 1.5,
+                        borderBottom: 1,
+                        borderColor: "divider",
+                    }}
+                >
+                    <Typography
+                        variant="subtitle1"
+                        sx={{
+                            fontWeight: 700,
+                        }}
+                    >
                         MOVE — Model/Method Viewer/Editor
                     </Typography>
 
@@ -138,7 +149,8 @@ function App() {
                         <Select
                             value={selectedMaterialIndex}
                             label="Material"
-                            onChange={(e) => setSelectedMaterialIndex(Number(e.target.value))}>
+                            onChange={(e) => setSelectedMaterialIndex(Number(e.target.value))}
+                        >
                             {allMaterials.map((m: any, i: number) => (
                                 <MenuItem key={i} value={i}>
                                     {m.name ?? `Material ${i}`}
@@ -153,14 +165,22 @@ function App() {
                         <Select
                             value={appName}
                             label="App"
-                            onChange={(e) => setAppName(e.target.value)}>
+                            onChange={(e) => setAppName(e.target.value)}
+                        >
                             <MenuItem value="espresso">Quantum ESPRESSO</MenuItem>
                             <MenuItem value="vasp">VASP</MenuItem>
                         </Select>
                     </FormControl>
 
                     {/* JSON override */}
-                    <Stack direction="row" spacing={1} alignItems="center" sx={{ flex: 1 }}>
+                    <Stack
+                        direction="row"
+                        spacing={1}
+                        sx={{
+                            alignItems: "center",
+                            flex: 1,
+                        }}
+                    >
                         <TextField
                             size="small"
                             fullWidth
@@ -170,7 +190,11 @@ function App() {
                             error={!!jsonError}
                             helperText={jsonError || undefined}
                         />
-                        <Button variant="outlined" onClick={handleLoadJson} sx={{ whiteSpace: "nowrap" }}>
+                        <Button
+                            variant="outlined"
+                            onClick={handleLoadJson}
+                            sx={{ whiteSpace: "nowrap" }}
+                        >
                             LOAD JSON
                         </Button>
                     </Stack>
@@ -180,7 +204,12 @@ function App() {
                 <Box sx={{ p: 3, maxWidth: 1200, mx: "auto", width: "100%" }}>
                     <Stack spacing={3}>
                         {/* Elements derived from material */}
-                        <Typography variant="body2" color="text.secondary">
+                        <Typography
+                            variant="body2"
+                            sx={{
+                                color: "text.secondary",
+                            }}
+                        >
                             Elements: {elements.join(", ")} | Material: {selectedMaterial?.name}
                         </Typography>
 
@@ -217,9 +246,11 @@ function App() {
                                 onChange={(pseudo) => {
                                     setPseudoData((prev) =>
                                         prev.map((p) =>
-                                            p.dataSource.some((opt: any) => opt.path === pseudo.path)
+                                            p.dataSource.some(
+                                                (opt: any) => opt.path === pseudo.path,
+                                            )
                                                 ? { ...p, selectedPseudo: pseudo }
-                                                : p
+                                                : p,
                                         ),
                                     );
                                 }}

@@ -32,7 +32,13 @@ const getBaseUiSchema = (id: string) => ({
 
 function TitleField({ title, id }: TitleFieldProps) {
     return (
-        <Box id={id} mb={1} mt={1}>
+        <Box
+            id={id}
+            sx={{
+                mb: 1,
+                mt: 1,
+            }}
+        >
             <Typography variant="caption">{title}</Typography>
         </Box>
     );
