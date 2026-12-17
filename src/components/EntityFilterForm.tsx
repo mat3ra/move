@@ -75,6 +75,8 @@ function EntityFilterForm<FormData extends GenericObjectType>(props: Props<FormD
             widgets={{ SelectWidget: CustomSelectWidget }}
             templates={{ ObjectFieldTemplate, TitleFieldTemplate: TitleField }}
             disabled={disabled}
+            // The filter schemas list their options as `oneOf` consts: do not preselect the first one.
+            defaultFormStateBehavior={{ constAsDefaults: "skipOneOf" }}
         />
     );
 }
