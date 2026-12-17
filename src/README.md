@@ -31,8 +31,8 @@ interface TreeNode {
     path: string;                    // unique node path (e.g. "/pb/qm/dft")
     data: {                          // node data (null for root)
         key: string;                 // property name (e.g. "tier1", "subtype")
-        value: string;               // raw value for enum
-        name: string;                // human-readable name for enumNames
+        value: string;               // option value (`const`)
+        name: string;                // option title
     } | null;
     children?: TreeNode[];           // child nodes (optional)
     staticOptions?: {                // non-hierarchical options (optional)
