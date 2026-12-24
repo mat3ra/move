@@ -98,8 +98,10 @@ export default function PseudoAutocomplete({
             options={options}
             filterOptions={(options) => options}
             getOptionLabel={(option) => option.path}
-            // eslint-disable-next-line react/jsx-props-no-spreading
-            renderOption={(props, option) => <PseudoOption {...props} option={option} />}
+            renderOption={({ key, ...optionProps }, option) => (
+                // eslint-disable-next-line react/jsx-props-no-spreading
+                <PseudoOption key={key} {...optionProps} option={option} />
+            )}
             onChange={(_, value, reason) => {
                 if (reason === "selectOption" && value) {
                     onChange(value);

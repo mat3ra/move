@@ -16,8 +16,8 @@ import Select from "@mui/material/Select";
 import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
-import React, { useCallback, useMemo, useState } from "react";
-import ReactDOM from "react-dom";
+import React, { StrictMode, useCallback, useMemo, useState } from "react";
+import { createRoot } from "react-dom/client";
 
 import { Model, Method, PseudoPanel, PseudopotentialList } from "../exports";
 import type { PseudoData } from "../components/pseudopotential/PseudoList";
@@ -200,7 +200,7 @@ function App() {
 
                         {/* Method */}
                         <Method
-                            method={method as any}
+                            method={method.toJSON()}
                             methods={allMethods}
                             onUpdate={setMethod}
                             editable
@@ -233,4 +233,12 @@ function App() {
     );
 }
 
-ReactDOM.render(<App />, document.getElementById("root"));
+const container = document.getElementById("root");
+if (!container) {
+    throw new Error("Root element not found");
+}
+createRoot(container).render(
+    <StrictMode>
+        <App />
+    </StrictMode>,
+);
