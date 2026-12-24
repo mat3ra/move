@@ -88,7 +88,12 @@ function Model({ model, models, onUpdate, editable = true, application, id }: Pr
 
     return (
         <Stack spacing={1} sx={{ width: "100%" }} id={id}>
-            <Typography variant="subtitle2" color="text.primary">
+            <Typography
+                variant="subtitle2"
+                sx={{
+                    color: "text.primary",
+                }}
+            >
                 Model
             </Typography>
             {!showFilter ? (
@@ -98,7 +103,8 @@ function Model({ model, models, onUpdate, editable = true, application, id }: Pr
                         disabled={!editable}
                         onClick={() => setShowFilter(true)}
                         variant="outlined"
-                        size="small">
+                        size="small"
+                    >
                         Add Filter
                     </Button>
                 </Box>

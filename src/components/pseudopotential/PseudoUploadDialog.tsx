@@ -82,7 +82,9 @@ function PseudoUploadDialog({
     const [errorMessage, setErrorMessage] = useState("");
 
     const getFunctionalSelectedValues = (currentApproximation: string) => {
-        return getDFTFunctionalsByApproximation(currentApproximation as Parameters<typeof getDFTFunctionalsByApproximation>[0]);
+        return getDFTFunctionalsByApproximation(
+            currentApproximation as Parameters<typeof getDFTFunctionalsByApproximation>[0],
+        );
     };
 
     useEffect(() => {
@@ -156,7 +158,8 @@ function PseudoUploadDialog({
             isSubmitButtonDisabled={!file}
             isSubmitButtonProcessing={isSubmitButtonProcessing}
             scroll="body"
-            maxWidth="sm">
+            maxWidth="sm"
+        >
             <SelectComponent
                 id="select-element"
                 label="Element"
@@ -209,7 +212,14 @@ function PseudoUploadDialog({
                     onFileUpload={handleFileUpload}
                 />
             </Box>
-            <Box alignItems="center" justifyContent="center" display="flex" sx={{ width: "100%" }}>
+            <Box
+                sx={{
+                    alignItems: "center",
+                    justifyContent: "center",
+                    display: "flex",
+                    width: "100%",
+                }}
+            >
                 {/* @ts-ignore */}
                 <Typography variant="error">{errorMessage}</Typography>
             </Box>
