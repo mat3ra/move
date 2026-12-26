@@ -68,7 +68,6 @@
         "lodash": "^4.17.4",
         "underscore": "^1.8.3",
         "underscore.string": "^3.3.4",
-        "mathjs": "^3.9.0",
         "@rjsf/utils": "^5.1.0",
         "@rjsf/mui": "^5.1.0",
         "@rjsf/validator-ajv8": "^5.1.0",
@@ -90,6 +89,9 @@
         "react": "^17.0.0",
         "react-dom": "^17.0.0",
         "reactflow": "^11.7.2",
-        "@types/lodash": "^4.14.202"
+        "@types/lodash": "^4.14.202",
+        "@mat3ra/eslint-config": "^2026.7.12-0",
+        "eslint": "^7.32.0",
+        "prettier": "2.5.1"
     }
 }
