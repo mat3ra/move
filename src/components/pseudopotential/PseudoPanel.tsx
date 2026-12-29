@@ -22,18 +22,29 @@ export function PseudoPanel({ children }: { children: React.ReactNode }) {
             renderSummary={
                 <Stack
                     direction="row"
-                    width="100%"
-                    alignItems="center"
-                    justifyContent="space-between">
-                    <Typography className="pseudo" variant="subtitle2" color="text.primary">
+                    sx={{
+                        width: "100%",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                    }}
+                >
+                    <Typography
+                        className="pseudo"
+                        variant="subtitle2"
+                        sx={{
+                            color: "text.primary",
+                        }}
+                    >
                         Pseudopotentials
                     </Typography>
                     {/* @ts-ignore */}
-                    <InfoPopoverWithDocumentation
-                        popoverTitle="Pseudopotentials"
-                    >
+                    <InfoPopoverWithDocumentation popoverTitle="Pseudopotentials">
                         We supply pseudopotentials from default sets:{" "}
-                        <a href="https://www.physics.rutgers.edu/gbrv/" target="_blank" rel="noreferrer">
+                        <a
+                            href="https://www.physics.rutgers.edu/gbrv/"
+                            target="_blank"
+                            rel="noreferrer"
+                        >
                             gbrv v1.5
                         </a>{" "}
                         for espresso, and `v5.*-default` for vasp. You may upload your custom files
@@ -43,7 +54,8 @@ export function PseudoPanel({ children }: { children: React.ReactNode }) {
                         for the element is used if no match found.
                     </InfoPopoverWithDocumentation>
                 </Stack>
-            }>
+            }
+        >
             {children}
         </Accordion>
     );
