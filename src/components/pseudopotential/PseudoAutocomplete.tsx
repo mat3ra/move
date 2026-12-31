@@ -5,8 +5,10 @@ import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import React, { useEffect, useState } from "react";
 
-interface PseudoOptionProps
-    extends Omit<StackOwnProps, "sx" | "alignItems" | "justifyContent" | "role" | "direction"> {
+interface PseudoOptionProps extends Omit<
+    StackOwnProps,
+    "sx" | "alignItems" | "justifyContent" | "role" | "direction"
+> {
     option: PseudoItem & { isCustom?: boolean };
 }
 
@@ -18,20 +20,28 @@ function PseudoOption({ option, ...props }: PseudoOptionProps) {
 
     return (
         <Stack
-            width="100%"
             direction="row"
             role="option"
-            justifyContent="space-between"
+            // eslint-disable-next-line react/jsx-props-no-spreading
+            {...props}
             sx={{
+                width: "100%",
+                justifyContent: "space-between",
+                alignItems: "center",
                 paddingX: 1,
+
                 "&:hover": {
                     backgroundColor: theme.palette.action.hover,
                 },
             }}
-            alignItems="center"
-            // eslint-disable-next-line react/jsx-props-no-spreading
-            {...props}>
-            <Stack direction="row" alignItems="center" spacing={1}>
+        >
+            <Stack
+                direction="row"
+                spacing={1}
+                sx={{
+                    alignItems: "center",
+                }}
+            >
                 <Typography variant="subtitle1" noWrap className="option-title">
                     {option.path.split("/").pop()}
                 </Typography>
@@ -39,7 +49,10 @@ function PseudoOption({ option, ...props }: PseudoOptionProps) {
                     variant="subtitle2"
                     noWrap
                     className="option-path"
-                    justifySelf="flex-start">
+                    sx={{
+                        justifySelf: "flex-start",
+                    }}
+                >
                     {option.path}
                 </Typography>
             </Stack>
@@ -98,8 +111,10 @@ export default function PseudoAutocomplete({
             options={options}
             filterOptions={(options) => options}
             getOptionLabel={(option) => option.path}
-            // eslint-disable-next-line react/jsx-props-no-spreading
-            renderOption={(props, option) => <PseudoOption {...props} option={option} />}
+            renderOption={({ key, ...optionProps }, option) => (
+                // eslint-disable-next-line react/jsx-props-no-spreading
+                <PseudoOption key={key} {...optionProps} option={option} />
+            )}
             onChange={(_, value, reason) => {
                 if (reason === "selectOption" && value) {
                     onChange(value);

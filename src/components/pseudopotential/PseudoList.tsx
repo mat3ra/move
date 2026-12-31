@@ -24,7 +24,8 @@ function ElementAvatar({ element }: { element: string }) {
                 fontSize: 11,
                 fontWeight: 700,
                 flexShrink: 0,
-            }}>
+            }}
+        >
             {element}
         </span>
     );
@@ -57,11 +58,14 @@ export function PseudopotentialList({
                 return (
                     <Stack
                         direction="row"
-                        width="100%"
                         spacing={1}
                         key={element}
                         data-tid={element}
-                        alignItems="center">
+                        sx={{
+                            width: "100%",
+                            alignItems: "center",
+                        }}
+                    >
                         <ElementAvatar element={element ?? ""} />
                         <PseudoAutocomplete
                             className="pseudos-input"
@@ -75,7 +79,8 @@ export function PseudopotentialList({
                             onClick={onButtonClick}
                             variant="outlined"
                             color="secondary"
-                            startIcon={<IconByName name="gateway.upload" />}>
+                            startIcon={<IconByName name="gateway.upload" />}
+                        >
                             Upload
                         </Button>
                     </Stack>

@@ -1,8 +1,4 @@
-import {
-    BaseMethod,
-    CategorizedMethod,
-    MethodParameters,
-} from "@mat3ra/esse/dist/js/types";
+import { BaseMethod, CategorizedMethod, MethodParameters } from "@mat3ra/esse/dist/js/types";
 type Categories = any;
 import { type Method as ModeMethod, MethodConversionHandler, MethodFactory } from "@mat3ra/mode";
 import { MethodStandata } from "@mat3ra/standata";
@@ -62,7 +58,12 @@ function Method({ method, methods, onUpdate, editable = false, id }: Props) {
 
     return (
         <Stack spacing={1} sx={{ width: "100%" }} id={id}>
-            <Typography variant="subtitle2" color="text.primary">
+            <Typography
+                variant="subtitle2"
+                sx={{
+                    color: "text.primary",
+                }}
+            >
                 Method
             </Typography>
             {filters.length === 0 ? (
@@ -72,7 +73,8 @@ function Method({ method, methods, onUpdate, editable = false, id }: Props) {
                         disabled={!editable}
                         onClick={() => setFilters([{}])}
                         variant="outlined"
-                        size="small">
+                        size="small"
+                    >
                         Add Filter
                     </Button>
                 </Box>

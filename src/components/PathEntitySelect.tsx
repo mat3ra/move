@@ -104,9 +104,10 @@ function PathEntitySelect<Entity extends PathEntity>({
                         size="small"
                     />
                 )}
-                renderOption={(params, option) => (
+                renderOption={({ key, ...optionProps }, option) => (
                     <OptionWithDescription<Entity>
-                        {...params}
+                        key={key}
+                        {...optionProps}
                         descriptionFn={descriptionFn}
                         option={option}
                     />

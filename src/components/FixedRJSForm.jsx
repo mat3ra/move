@@ -23,7 +23,7 @@ class FixedRJSForm extends React.Component {
      * to set defaults based on current schema and formData
      */
     handleChange = ({ formData: formDataToChange }) => {
-        const { onChange, schema } = this.props;
+        const { onChange, schema, defaultFormStateBehavior } = this.props;
         const formDataCopy = JSON.parse(JSON.stringify(formDataToChange));
         if (this.formRef?.current && !this.formRef?.current?.validateForm()) {
             const result = this.formRef?.current?.validate(formDataToChange);
@@ -35,7 +35,14 @@ class FixedRJSForm extends React.Component {
             });
         }
 
-        const updatedFormData = getDefaultFormState(validator, schema, formDataCopy, true);
+        const updatedFormData = getDefaultFormState(
+            validator,
+            schema,
+            formDataCopy,
+            schema,
+            false,
+            defaultFormStateBehavior,
+        );
 
         if (typeof onChange === "function") {
             return onChange({ formData: updatedFormData });
@@ -58,6 +65,7 @@ class FixedRJSForm extends React.Component {
             widgets,
             templates,
             disabled,
+            defaultFormStateBehavior,
         } = this.props;
 
         return (
@@ -78,7 +86,9 @@ class FixedRJSForm extends React.Component {
                 transformErrors={transformErrors}
                 widgets={widgets}
                 templates={templates}
-                disabled={disabled}>
+                disabled={disabled}
+                experimental_defaultFormStateBehavior={defaultFormStateBehavior}
+            >
                 {children}
             </Form>
         );
@@ -101,6 +111,7 @@ FixedRJSForm.propTypes = {
     templates: PropTypes.object,
     disabled: PropTypes.bool,
     children: PropTypes.object,
+    defaultFormStateBehavior: PropTypes.object,
 };
 
 FixedRJSForm.defaultProps = {
@@ -116,6 +127,7 @@ FixedRJSForm.defaultProps = {
     templates: null,
     disabled: false,
     children: null,
+    defaultFormStateBehavior: {},
 };
 
 export default FixedRJSForm;
