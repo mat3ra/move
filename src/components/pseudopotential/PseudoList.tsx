@@ -1,6 +1,6 @@
 /* eslint-disable react/prop-types */
 import IconByName from "@mat3ra/cove/dist/mui/components/icon/IconByName";
-import { ChemicalElement } from "@exabyte-io/periodic-table.js";
+import { ChemicalElement } from "@mat3ra/periodic-table";
 import type { PseudopotentialMetaProperty } from "@mat3ra/prode";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
