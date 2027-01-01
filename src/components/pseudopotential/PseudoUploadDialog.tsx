@@ -3,7 +3,7 @@ import UploadButton from "@mat3ra/cove/dist/mui/components/button/UploadButton";
 import Dialog from "@mat3ra/cove/dist/mui/components/dialog/Dialog";
 import Select from "@mat3ra/cove/dist/mui/components/select";
 const SelectComponent = Select as any;
-import { PERIODIC_TABLE } from "@exabyte-io/periodic-table.js";
+import { PERIODIC_TABLE } from "@mat3ra/periodic-table";
 import type { FileDataItem } from "@mat3ra/esse/dist/js/types";
 import { tree } from "@mat3ra/mode";
 import Box from "@mui/material/Box";
@@ -27,22 +27,14 @@ const ALLOWED_VALUES = {
     app: ["espresso", "vasp"],
 };
 
-interface PeriodicElement {
-    symbol: string;
-}
-
-interface PeriodicTable {
-    [key: string]: PeriodicElement;
-}
-
 interface ParsedElement {
     id: string;
     name: string;
     value: string;
 }
 
-const allElements: string[] = Object.values(PERIODIC_TABLE as PeriodicTable)
-    .map((el: PeriodicElement): string => el.symbol)
+const allElements: string[] = Object.values(PERIODIC_TABLE)
+    .map((element) => element.symbol)
     .sort();
 
 interface SubmitParams {
